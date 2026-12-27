@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <h1>Electricity bill estimate</h1>
+  <p>Enter your monthly units to find out bill</p>
+  <form action="/calculate" method="post">
+    <label for="">units consumed: </label>
+    <input type="number" name="units" placeholder="example-150" required >
+    <button type="submit">calculate</button>
+  </form> 
+   {% if bill %}
+   <div class="result">
+    <h2>units used: {{units}}</h2>
+    <h2>Total bill: {{bill}}</h2>
+    <p>{{message}}</p>
+   </div>
+   {% endif %}
+</body>
+</html>
